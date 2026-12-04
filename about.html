@@ -348,6 +348,17 @@
       color: #9ca3af;
       margin-left: 0.25rem;
     }
+    .honors-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.85rem;
+    }
+    .honors-year {
+      color: #6b7280;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
 
     /* 滚动淡入动画 */
     .fade-reveal {
@@ -422,6 +433,27 @@
   <div class="content-wrapper">
     <h1 class="page-title fade-reveal">About</h1>
 
+    <section class="about-section fade-reveal">
+      <h2 class="about-section-title">Academic Appointments</h2>
+      <div class="section-card">
+        <div class="edu-list">
+          <div class="edu-item">
+            <div class="edu-degree">Postdoctoral Associate</div>
+            <div class="edu-school">Duke University</div>
+            <div class="edu-location">Department of Civil and Environmental Engineering</div>
+            <div class="edu-time">11/2026 – present</div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-degree">Staff Scientist</div>
+            <div class="edu-school">Washington University in St. Louis</div>
+            <div class="edu-location">Department of Energy, Environmental and Chemical Engineering</div>
+            <div class="edu-time">06/2026 – 10/2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Education -->
     <section class="about-section fade-reveal">
       <div class="about-section-title">Education</div>
@@ -431,7 +463,7 @@
             <div class="edu-degree">Ph.D., Energy, Environmental and Chemical Engineering</div>
             <div class="edu-school">Washington University in St. Louis</div>
             <div class="edu-location">St. Louis, Missouri, USA</div>
-            <div class="edu-time">09/2021 – present</div>
+            <div class="edu-time">09/2021 – 06/2026</div>
           </div>
 
           <div class="edu-item">
@@ -448,6 +480,34 @@
             <div class="edu-time">08/2017 – 07/2021</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="about-section fade-reveal">
+      <h2 class="about-section-title">Selected Honors</h2>
+      <div class="section-card">
+        <ul class="item-list honors-list">
+          <li>
+            <span><strong class="item-label">Annual Research Impact Award</strong> · WashU EECE</span>
+            <time class="honors-year" datetime="2026">2026</time>
+          </li>
+          <li>
+            <span><strong class="item-label">Student and Postdoc Poster Award</strong> · Gordon Research Conference (Water)</span>
+            <time class="honors-year" datetime="2026">2026</time>
+          </li>
+          <li>
+            <span><strong class="item-label">Best Presentation Award</strong> · Mid-America Environmental Engineering Conference</span>
+            <time class="honors-year" datetime="2025">2025</time>
+          </li>
+          <li>
+            <span><strong class="item-label">Graduate Student Travel Award</strong> · WashU EECE</span>
+            <time class="honors-year" datetime="2025">2025</time>
+          </li>
+          <li>
+            <span><strong class="item-label">Best Presentation Award</strong> · WashU Center for Water Innovation Flash Talk</span>
+            <time class="honors-year" datetime="2024">2024</time>
+          </li>
+        </ul>
       </div>
     </section>
 

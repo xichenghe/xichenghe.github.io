@@ -263,102 +263,111 @@
       100% { transform: translate(40px, -80px)   scale(1.02); }
     }
 
-    /* 内容整体容器 */
     .content-wrapper {
       position: relative;
       z-index: 10;
-      padding-top: 160px; 
-      max-width: 1100px;
-      margin: 0 auto;
-      padding-left: 2.4rem; padding-right: 2.4rem;
+      width: min(100%, 1120px);
+      margin-inline: auto;
+      padding: 7.25rem clamp(1.2rem, 4vw, 2.4rem) 4rem;
     }
-
     .page-title {
-      font-size: 3.2rem; font-weight: 700; color: #111;
-      margin-bottom: 0.8rem;
+      font-size: clamp(2.5rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #111;
+      margin: 0 auto 1.8rem;
     }
-    .page-subtitle {
-      font-size: 1.15rem; color: #555; line-height: 1.6; max-width: 650px;
+    .page-title, .scope-section, .research-section, .projects-section {
+      max-width: 760px;
+      margin-inline: auto;
     }
-
-    /* 第一部分：Research overview */
-    .research-section {
-      padding: 4.5rem 0 5rem;
-      display: flex; justify-content: center;
+    .scope-section, .research-section, .methods-section, .projects-section {
+      scroll-margin-top: 4rem;
     }
-    .research-inner {
-      width: 100%; max-width: 1100px; text-align: center;
-    }
-    .research-title {
-      font-size: 1.3rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: #4b5563; margin-bottom: 1rem;
-    }
-    .research-subtitle {
-      font-size: 1.8rem; font-weight: 600;
-      color: #111827; margin-bottom: 2.4rem;
-    }
-    .research-graphic-wrap {
-      display: flex; justify-content: center;
-    }
-    .research-graphic {
-      width: 100%; max-width: 900px; overflow: visible;
-    }
-    .research-graphic text {
-      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
-        "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    }
-
-    .research-bubble {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: bubbleDrift 24s ease-in-out infinite alternate;
-    }
-    .research-bubble-middle {
-      animation-duration: 28s;
-      animation-delay: 0.6s;
-    }
-    .research-bubble-right {
-      animation-duration: 32s;
-      animation-delay: 1.2s;
-    }
-    @keyframes bubbleDrift {
-      0%   { transform: translate(0px, 2px)  scale(1.0); opacity: 0.95; }
-      25%  { transform: translate(-8px, -6px) scale(1.03); opacity: 1; }
-      50%  { transform: translate(6px, 4px)  scale(0.99); opacity: 0.96; }
-      75%  { transform: translate(-5px, 7px) scale(1.02); opacity: 0.98; }
-      100% { transform: translate(4px, -3px) scale(1.0);  opacity: 0.97; }
-    }
-
-    @media (max-width: 800px) {
-      .research-subtitle { font-size: 1.5rem; }
-    }
-
-    /* 第二部分：Approaches 区块（弱化卡片感） */
-    .approach-section {
-      padding: 1.5rem 0 3rem;
+    .scope-section { margin-bottom: clamp(2.1rem, 5vw, 3.4rem); }
+    .scope-topics {
       display: flex;
-      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      list-style: none;
     }
-    .approach-wrapper {
-      width: 100%;
-      max-width: 1100px;
-    }
-    .approach-title {
-      text-align: center;
-      font-size: 24px;
+    .scope-topics li {
+      border-radius: 999px;
+      padding: 0.38rem 0.8rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #4b5563;
-      margin-bottom: 22px;
     }
-
-    .approach-card {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      padding: 0;
+    .scope-water { background: #e0f0f6; color: #205770; }
+    .scope-minerals { background: #e5f1e6; color: #305d42; }
+    .scope-contaminants { background: #f3eae0; color: #714b31; }
+    .research-section { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+    .methods-section { padding-bottom: clamp(3rem, 7vw, 5rem); }
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      line-height: 1.3;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 1.2rem;
+    }
+    .approach-figure {
+      max-width: 650px;
+      margin-inline: auto;
+    }
+    .approach-summary { margin-top: 1.25rem; }
+    .approach-copy, .project-description {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #374151;
+    }
+    .project-description + .project-description {
+      margin-top: 0.75rem;
+    }
+    .research-figure { min-width: 0; }
+    .research-figure a {
+      display: block;
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+    .research-figure a:focus-visible {
+      outline: 2px solid #2b7776;
+      outline-offset: 5px;
+    }
+    .research-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .project-item {
+      display: grid;
+      gap: 1.1rem;
+      padding: clamp(1.35rem, 3vw, 2rem) 0 clamp(2rem, 5vw, 3.5rem);
+      border-top: 1px solid #dce8e7;
+    }
+    .project-title {
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #111827;
+    }
+    .project-figure a {
+      aspect-ratio: 16 / 10;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      background: #f7faf9;
+      border: 1px solid #e1ebe9;
+      padding: clamp(0.45rem, 1.5vw, 1rem);
+    }
+    .project-figure--chemistry a { background: #eaf3f2; }
+    .project-figure--chemistry img { mix-blend-mode: multiply; }
+    .project-figure img {
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+    @media (max-width: 640px) {
+      .content-wrapper { padding-top: 5.5rem; }
     }
 
     .layout {
@@ -374,12 +383,11 @@
       align-items: stretch;
     }
 
-    .row-2col {
+    .methods-data-row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: stretch;
-      margin-top: 8px;
     }
 
     .tile-reaction,
@@ -602,86 +610,24 @@
 
     /* 响应式 */
     @media (max-width: 900px) {
-      .row-3col { grid-template-columns: 1fr; }
+      .row-3col, .methods-data-row { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 700px) {
-      .row-2col { grid-template-columns: 1fr; }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal.reveal-pending:not(:focus-within) {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      .reveal.reveal-visible { animation: scroll-reveal 0.65s ease-out both; }
+      @keyframes scroll-reveal {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
     }
-
-    /* 新增：Projects 样式 */
-    .projects-section {
-      padding: 0.8rem 0 2rem;
-      display: flex;
-      justify-content: center;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .blob, .scene *, .scene .arrow { animation: none; }
     }
-    .projects-wrapper {
-      width: 100%;
-      max-width: 1100px;
-    }
-    .project-title-main {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #4b5563;
-      margin-bottom: 20px;
-    }
-    .project-item {
-      margin-bottom: 50px;
-      border-radius: 14px;
-      border: none; 
-      background: transparent; 
-      padding: 30px; 
-      text-align: center;
-    }
-    .project-item:last-child {
-      margin-bottom: 0;
-    }
-    .project-title {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 15px;
-      text-align: center;
-    }
-    .project-image {
-      width: 100%;
-      max-width: 700px;
-      height: auto;
-      display: block;
-      margin: 0 auto 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    }
-    .project-image-placeholder {
-      display: none;
-    }
-    .project-description {
-      font-size: 1rem;
-      color: #333;
-      line-height: 1.6;
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: justify;
-    }
-
-    /* ========= 新增：进入页面和滚动时的轻微出现动画 ========= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .reveal.delay-1 { transition-delay: 0.1s; }
-    .reveal.delay-2 { transition-delay: 0.2s; }
-    .reveal.delay-3 { transition-delay: 0.3s; }
-
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* ========= 动画结束 ========= */
 
   </style>
 </head>
@@ -724,312 +670,265 @@
 </header>
 
 
-  <div class="content-wrapper">
-    <h1 class="page-title reveal delay-1">Research</h1>
-    <p class="page-subtitle reveal delay-2">
-      Investigating interfacial processes at the energy–water–resource nexus to inform sustainable engineering solutions.
-    </p>
+  <main class="content-wrapper">
+    <h1 class="page-title">Research</h1>
 
-    <section class="research-section" id="research-overview">
-      <div class="research-inner reveal delay-3">
-        <div class="research-title">Research overview</div>
-        <div class="research-subtitle">
-          Interfacial processes in natural and engineered environments
-        </div>
+    <section class="scope-section reveal" aria-labelledby="scope-heading">
+      <h2 class="section-title" id="scope-heading">Research Scope</h2>
+      <ul class="scope-topics">
+        <li class="scope-water">Water Quality</li>
+        <li class="scope-minerals">Critical Mineral Recovery</li>
+        <li class="scope-contaminants">Contaminant Fate and Transport</li>
+      </ul>
+    </section>
 
-        <div class="research-graphic-wrap">
-          <svg class="research-graphic" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="research-venn-title">
-            <title id="research-venn-title">Interfacial processes in natural and engineered environments</title>
-
-            <defs>
-              <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="55" result="blur" />
-                <feColorMatrix
-                  in="blur"
-                  type="matrix"
-                  values="1 0 0 0 0
-                          0 1 0 0 0
-                          0 0 1 0 0
-                          0 0 0 0.8 0"
-                  result="soft"
-                />
-                <feBlend in="SourceGraphic" in2="soft" mode="normal" />
-              </filter>
-
-              <radialGradient id="grad-left" cx="30%" cy="25%" r="80%">
-                <stop offset="0%"  stop-color="#90a98b" stop-opacity="0.98" />
-                <stop offset="45%" stop-color="#90a98b" stop-opacity="0.82" />
-                <stop offset="100%" stop-color="#90a98b" stop-opacity="0" />
-              </radialGradient>
-
-              <radialGradient id="grad-middle" cx="45%" cy="30%" r="85%">
-                <stop offset="0%"  stop-color="#e7d88a" stop-opacity="0.98" />
-                <stop offset="45%" stop-color="#e7d88a" stop-opacity="0.82" />
-                <stop offset="100%" stop-color="#e7d88a" stop-opacity="0" />
-              </radialGradient>
-
-              <radialGradient id="grad-right" cx="65%" cy="25%" r="80%">
-                <stop offset="0%"  stop-color="#7fa0b4" stop-opacity="0.98" />
-                <stop offset="45%" stop-color="#7fa0b4" stop-opacity="0.82" />
-                <stop offset="100%" stop-color="#7fa0b4" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-
-            <g class="research-bubble" filter="url(#softGlow)">
-              <circle cx="260" cy="240" r="180" fill="url(#grad-left)" />
-            </g>
-            <g class="research-bubble research-bubble-right" filter="url(#softGlow)">
-              <circle cx="640" cy="240" r="180" fill="url(#grad-right)" />
-            </g>
-            <g class="research-bubble research-bubble-middle" filter="url(#softGlow)">
-              <circle cx="450" cy="240" r="180" fill="url(#grad-middle)" />
-            </g>
-
-            <text x="210" y="170" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600">
-              Natural
-            </text>
-            <text x="210" y="198" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600">
-              environments
-            </text>
-            <text x="210" y="240" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Rare earth
-            </text>
-            <text x="210" y="260" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              elements
-            </text>
-            <text x="210" y="292" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Palladium group
-            </text>
-            <text x="210" y="312" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              elements
-            </text>
-            <text x="210" y="344" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="600">
-              Resource recovery
-            </text>
-
-            <text x="690" y="170" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600">
-              Engineered
-            </text>
-            <text x="690" y="198" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600">
-              environments
-            </text>
-            <text x="690" y="240" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Selenium
-            </text>
-            <text x="735" y="265" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Chromium
-            </text>
-            <text x="660" y="290" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Uranium
-            </text>
-            <text x="735" y="315" text-anchor="middle" fill="#f5f5f5" font-size="16">
-              Arsenic
-            </text>
-            <text x="690" y="350" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="600">
-              Water treatment
-            </text>
-
-            <text x="450" y="200" text-anchor="middle" fill="#304357" font-size="22" font-weight="600">
-              Aquatic chemistry
-            </text>
-            <text x="450" y="232" text-anchor="middle" fill="#304357" font-size="22" font-weight="600">
-              Material characterization
-            </text>
-            <text x="450" y="264" text-anchor="middle" fill="#304357" font-size="22" font-weight="600">
-              Electrochemistry
-            </text>
-            <text x="450" y="302" text-anchor="middle" fill="#555555" font-size="18">
-              Iron oxides as reactive surfaces
-            </text>
-          </svg>
-        </div>
+    <section class="research-section" id="research-overview" aria-labelledby="approach-heading">
+      <h2 class="section-title reveal" id="approach-heading">Research Approach</h2>
+      <figure class="research-figure approach-figure reveal">
+        <a href="images/research-approach.svg" target="_blank" rel="noopener"
+           aria-label="Open the full-size research approach figure">
+          <img src="images/research-approach.svg" width="1320" height="855"
+               alt="Interfacial chemistry supplies mechanistic parameters and constraints for data science models. The models identify research gaps, and both approaches guide electrochemical engineering solutions." />
+        </a>
+      </figure>
+      <div class="approach-summary reveal">
+        <p class="approach-copy">
+          We use interfacial chemistry experiments and environmental data science to explain and
+          predict chemical behavior across scales. We use those predictions to identify gaps in
+          understanding and guide the design of electrochemical solutions for water treatment
+          and resource recovery.
+        </p>
       </div>
     </section>
 
-    <section class="approach-section" id="approaches">
-      <div class="approach-wrapper reveal">
-        <h2 class="approach-title">Approaches to Probe Interfacial Processes</h2>
+    <section class="methods-section" id="approaches" aria-labelledby="methods-heading">
+      <h2 class="section-title reveal" id="methods-heading">Research Methods</h2>
+      <div class="layout">
 
-        <div class="approach-card">
-          <div class="layout">
+        <div class="row-3col">
 
-            <div class="row-3col">
+          <div class="tile-reaction reveal">
+            <h3 class="block-title">Phase transformation</h3>
 
-              <div class="tile-reaction">
-                <div class="block-title">Phase transformation</div>
-
-                <div class="scene">
-                  <div class="mol-group">
-                    <div class="molecule m1">
-                      <div class="atom atom-fe"></div>
-                      <div class="atom atom-fe"></div>
-                      <div class="atom atom-fe"></div>
-                    </div>
-                    <div class="mol-label">Solids</div>
-                  </div>
-
-                  <div class="arrow">→</div>
-
-                  <div class="mol-group">
-                    <div class="molecule m1">
-                      <div class="atom atom-oxide"></div>
-                      <div class="atom atom-oxide"></div>
-                    </div>
-                    <div class="mol-label">Transformed solids</div>
-                  </div>
+            <div class="scene" aria-hidden="true">
+              <div class="mol-group">
+                <div class="molecule m1">
+                  <div class="atom atom-fe"></div>
+                  <div class="atom atom-fe"></div>
+                  <div class="atom atom-fe"></div>
                 </div>
-
-                <div class="block-sub"><b>Iron solid analysis</b></div>
-                <ul class="block-list">
-                  <li>X-ray diffraction</li>
-                  <li>Dynamic light scattering</li>
-                  <li>Scanning electron microscopy</li>
-                </ul>
+                <div class="mol-label">Solids</div>
               </div>
 
-              <div class="tile-reaction">
-                <div class="block-title">Adsorption</div>
+              <div class="arrow">→</div>
 
-                <div class="scene">
-                  <div class="molecule m2">
-                    <div class="atom atom-oxyanion ads-ox"></div>
-                    <div class="atom atom-fe"></div>
-                    <div class="atom atom-fe"></div>
-                    <span class="oxy-label">Oxyanion</span>
-                    <span class="solid-label">Solids</span>
-                  </div>
+              <div class="mol-group">
+                <div class="molecule m1">
+                  <div class="atom atom-oxide"></div>
+                  <div class="atom atom-oxide"></div>
                 </div>
-
-                <div class="block-sub"><b>Coordination analysis</b></div>
-                <ul class="block-list">
-                  <li>X-ray absorption spectroscopy</li>
-                  <li>Zeta-potential</li>
-                </ul>
-              </div>
-
-              <div class="tile-reaction">
-                <div class="block-title">Redox</div>
-
-                <div class="scene scene-redox">
-                  <div class="reactant-group">
-                    <div class="molecule m3-left">
-                      <div class="atom atom-redox"></div>
-                      <div class="atom atom-fe"></div>
-                    </div>
-                    <div class="electron-dot"></div>
-                  </div>
-
-                  <div class="arrow">→</div>
-
-                  <div class="molecule m3-right">
-                    <div class="atom atom-product"></div>
-                    <div class="atom atom-fe"></div>
-                  </div>
-                </div>
-
-                <div class="block-sub"><b>Redox speciation analysis</b></div>
-                <ul class="block-list">
-                  <li>X-ray absorption/emission spectroscopy</li>
-                  <li>X-ray photoelectron spectroscopy</li>
-                  <li>Chemical extraction</li>
-                </ul>
-              </div>
-
-            </div>
-
-            <div class="row-2col">
-              <div class="tile-bottom">
-                <div class="bottom-title">Aqueous analysis</div>
-                <ul class="bottom-list">
-                  <li>ICP-MS</li>
-                  <li>IC</li>
-                </ul>
-              </div>
-
-              <div class="tile-bottom">
-                <div class="bottom-title">Modeling</div>
-                <ul class="bottom-list">
-                  <li>Speciation modeling</li>
-                  <li>Surface complexation modeling</li>
-                </ul>
+                <div class="mol-label">Transformed solids</div>
               </div>
             </div>
 
+            <div class="block-sub"><b>Iron solid analysis</b></div>
+            <ul class="block-list">
+              <li>X-ray diffraction</li>
+              <li>Dynamic light scattering</li>
+              <li>Scanning electron microscopy</li>
+            </ul>
+          </div>
+
+          <div class="tile-reaction reveal">
+            <h3 class="block-title">Adsorption</h3>
+
+            <div class="scene" aria-hidden="true">
+              <div class="molecule m2">
+                <div class="atom atom-oxyanion ads-ox"></div>
+                <div class="atom atom-fe"></div>
+                <div class="atom atom-fe"></div>
+                <span class="oxy-label">Oxyanion</span>
+                <span class="solid-label">Solids</span>
+              </div>
+            </div>
+
+            <div class="block-sub"><b>Coordination analysis</b></div>
+            <ul class="block-list">
+              <li>X-ray absorption spectroscopy</li>
+              <li>Zeta-potential</li>
+            </ul>
+          </div>
+
+          <div class="tile-reaction reveal">
+            <h3 class="block-title">Redox</h3>
+
+            <div class="scene scene-redox" aria-hidden="true">
+              <div class="reactant-group">
+                <div class="molecule m3-left">
+                  <div class="atom atom-redox"></div>
+                  <div class="atom atom-fe"></div>
+                </div>
+                <div class="electron-dot"></div>
+              </div>
+
+              <div class="arrow">→</div>
+
+              <div class="molecule m3-right">
+                <div class="atom atom-product"></div>
+                <div class="atom atom-fe"></div>
+              </div>
+            </div>
+
+            <div class="block-sub"><b>Redox speciation analysis</b></div>
+            <ul class="block-list">
+              <li>X-ray absorption/emission spectroscopy</li>
+              <li>X-ray photoelectron spectroscopy</li>
+              <li>Chemical extraction</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="methods-data-row">
+          <div class="tile-bottom reveal">
+            <h3 class="bottom-title">Aqueous Analysis</h3>
+            <ul class="bottom-list">
+              <li>ICP-MS</li>
+              <li>IC</li>
+            </ul>
+          </div>
+
+          <div class="tile-bottom reveal">
+            <h3 class="bottom-title">Chemical Modeling</h3>
+            <ul class="bottom-list">
+              <li>Speciation modeling</li>
+              <li>Surface complexation modeling</li>
+            </ul>
+          </div>
+          <div class="tile-bottom reveal">
+            <h3 class="bottom-title">Environmental Data Science</h3>
+            <ul class="bottom-list">
+              <li>Geochemical and geospatial data integration</li>
+              <li>Statistical modeling and machine learning</li>
+              <li>Spatial prediction of resource potential</li>
+            </ul>
           </div>
         </div>
 
-    </section>
-
-    <section class="projects-section" id="projects">
-      <div class="projects-wrapper reveal">
-        <h2 class="project-title-main">Selected Research Projects</h2>
-        
-        <div class="project-item">
-          <div class="project-title">Continuous flow-through iron electrocoagulation for selenate removal</div>
-          <img src="project1.jpg" alt="Continuous flow-through iron electrocoagulation system diagram" class="project-image"> 
-          <p class="project-description">
-            Selenium (Se) is an essential trace element, but at elevated levels it is toxic to humans and aquatic life. We developed a continuous flow-through iron electrocoagulation process to remove selenate [Se(VI)] from water and bridge laboratory studies with real-world treatment applications. Under optimized conditions, this system achieved over 98% selenium removal with reactor residence times as short as 11 s. We further evaluated the process in complex waters containing naturally occurring salts and organic matter that commonly inhibit treatment performance. Advanced solid characterization revealed how reactive iron minerals capture and chemically transform selenium into stable, low-toxicity forms. Together, this work provides mechanistic guidance for designing modular, autonomous, and effective electrochemical treatment systems for selenium-contaminated waters.
-          </p>
-        </div>
-
-        <div class="project-item">
-          <div class="project-title">Interfacial chemistry of critical elements</div>
-          <img src="project2.jpg" alt="Diagram showing the adsorption of critical elements onto a mineral surface" class="project-image">
-          <p class="project-description">
-            Rare earth elements and platinum group elements are critical materials used in clean energy technologies, electronics, and catalysis. Our work focuses on the interfacial chemistry of these critical elements at mineral and aqueous interfaces. We quantified their adsorption behavior under diverse environmental conditions. Using spectroscopy, we resolved how these elements interact with reactive mineral surfaces at the molecular scale and identified the fundamental binding mechanisms. We further developed predictive models to understand and forecast the occurrence of these critical elements across different environmental settings. These insights can inform extraction strategies and help identify new sources of critical elements.
-          </p>
-        </div>
-
-        <div class="project-item">
-          <div class="project-title">Chemical and physical processes governing arsenic, chromium, and uranium removal in electrocoagulation</div>
-          <img src="project3.jpg" alt="Illustration of chemical precipitation and particle aggregation in water treatment" class="project-image">
-          <p class="project-description">
-            Arsenic, chromium, and uranium are toxic metals that are frequently present in groundwater and pose serious risks to human health. Our work investigates how these contaminants are removed under realistic water treatment conditions. We show that contaminant removal is controlled not only by chemical reactions such as reduction and adsorption, but also by physical processes, including particle aggregation and settling. By systematically varying water chemistry, we reveal how naturally occurring constituents can either promote or inhibit removal by altering both reaction pathways and particle behavior. We aim to establish a generalized mechanistic understanding that guides the design of robust and reliable electrochemical systems for safe drinking water treatment.
-          </p>
-        </div>
-
       </div>
     </section>
 
-  </div>
+    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
+      <h2 class="section-title reveal" id="projects-heading">Selected Research Projects</h2>
 
-  <!-- 轻微出现动画的脚本：进入视口时给元素加 in-view -->
- <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    /* 滚动出现动画 */
-    const reveals = document.querySelectorAll(".reveal");
+      <article class="project-item">
+        <h3 class="project-title reveal">Removal of oxyanions and radionuclides by continuous flow-through iron electrocoagulation</h3>
+        <figure class="research-figure project-figure reveal">
+          <a href="project1.jpg" target="_blank" rel="noopener"
+             aria-label="Open the full-size selenium electrocoagulation figure">
+            <img src="project1.jpg" width="3877" height="2250" loading="lazy"
+                 alt="Continuous-flow iron electrocoagulation for selenium removal, showing how bicarbonate, humic acid, sulfate, and nitrate affect the process." />
+          </a>
+        </figure>
+        <div class="reveal">
+          <p class="project-description">
+            Arsenic(III) and arsenic(V), selenium(VI), chromium(VI), and uranium(VI) are widespread
+            water contaminants that pose risks to human and environmental health. We investigate
+            continuous flow-through iron electrocoagulation, which generates reactive iron minerals
+            in situ to remove these contaminants.
+          </p>
+          <p class="project-description">
+            We combine flow-through experiments, advanced materials characterization, and thermodynamic
+            and kinetic modeling to study how adsorption, redox reactions, and solid properties govern
+            removal. We also examine how water chemistry and operating conditions affect treatment
+            performance and the long-term stability of contaminants in residual solids. These findings
+            guide the design and optimization of efficient, reliable electrochemical water treatment
+            systems.
+          </p>
+        </div>
+      </article>
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
+      <article class="project-item">
+        <h3 class="project-title reveal">Rare earth element resource potential and sustainable recovery from secondary feedstocks</h3>
+        <figure class="research-figure project-figure reveal">
+          <a href="images/coal-ash-phytomining-graphical-abstract.png" target="_blank" rel="noopener"
+             aria-label="Open the full-size rare earth recovery figure">
+            <img src="images/coal-ash-phytomining-graphical-abstract.png" width="1950" height="1116" loading="lazy"
+                 alt="A research workflow for mapping rare earth resources in U.S. coal ash, testing uptake by American pokeweed, and evaluating recovery from harvested shoots and reuse of residual ash." />
+          </a>
+        </figure>
+        <div class="reveal">
+          <p class="project-description">
+            Secondary resources such as coal ash are promising sources of rare earth elements (REEs).
+            We integrate geochemical and geospatial data with machine learning to predict REE
+            concentrations and identify promising feedstocks. Chemical imaging and extraction
+            experiments help us understand how feedstock composition, mineralogy, and chemical
+            speciation govern REE availability for plant uptake.
+          </p>
+          <p class="project-description">
+            We test whether REE-accumulating plants can extract REEs from these feedstocks and examine
+            the chemical and biological factors that control extraction efficiency. This work connects
+            resource assessment with phytomining to support more sustainable and circular critical
+            mineral supply chains.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-item">
+        <h3 class="project-title reveal">Interfacial and structural chemistry of critical minerals</h3>
+        <figure class="research-figure project-figure project-figure--chemistry reveal">
+          <a href="images/critical-minerals-interfacial-chemistry.svg" target="_blank" rel="noopener"
+             aria-label="Open the full-size critical minerals figure">
+            <img src="images/critical-minerals-interfacial-chemistry.svg" width="944" height="836" loading="lazy"
+                 alt="Predicting rare earth element uptake by minerals using molecular structure from EXAFS, surface complexation models, and measurements of neodymium adsorption with and without citrate." />
+          </a>
+        </figure>
+        <div class="reveal">
+          <p class="project-description">
+            Rare earth elements and platinum-group elements are essential to clean energy technologies,
+            electronics, and catalysis. We study the chemical processes that govern their speciation,
+            mobility, and accumulation in natural environments.
+          </p>
+          <p class="project-description">
+            We combine adsorption experiments, advanced spectroscopy, and reaction-based modeling to
+            determine how these elements bind to mineral surfaces and how water chemistry and mineral
+            properties affect their molecular-scale coordination. These insights improve predictions
+            of critical element behavior and inform strategies for extraction and selective recovery.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const header = document.querySelector(".site-header");
+      const toggle = document.querySelector(".menu-toggle");
+
+      if (header && toggle) {
+        toggle.addEventListener("click", function () {
+          header.classList.toggle("nav-open");
+        });
+      }
+
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("in-view");
+            entry.target.classList.replace("reveal-pending", "reveal-visible");
             observer.unobserve(entry.target);
           }
-        });
-      },
-      {
-        threshold: 0.05
-      }
-    );
+        }
+      }, { rootMargin: "0px 0px -24px 0px" });
 
-    reveals.forEach((el) => {
-      observer.observe(el);
-    });
-
-    /* 手机端导航开关 */
-    const header = document.querySelector(".site-header");
-    const toggle = document.querySelector(".menu-toggle");
-
-    if (header && toggle) {
-      toggle.addEventListener("click", function () {
-        header.classList.toggle("nav-open");
+      document.querySelectorAll(".reveal").forEach(function (element) {
+        if (element.getBoundingClientRect().top >= window.innerHeight - 24) {
+          element.classList.add("reveal-pending");
+          observer.observe(element);
+        }
       });
-    }
-  });
-</script>
-
-
-
+    });
+  </script>
 </body>
 </html>
